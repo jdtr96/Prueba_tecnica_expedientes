@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  db:
+    image: mcr.microsoft.com/azure-sql-edge
+    platform: linux/arm64
+    container_name: expedientes-sqlserverv2
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "MiContra123"   # cámbialo a uno fuerte
+      # MSSQL_PID: "Express"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  api:
+    build: ./api
+    container_name: expedientes-api
+    depends_on:
+      - db
+    environment:
+      DB_USER: "SA"
+      DB_PASS: "MiContra123"
+      DB_SERVER: "db"               # <--- nombre del servicio de la BD
+      DB_NAME: "bd_evidencias"      # <--- cambia al nombre real de tu BD
+      JWT_SECRET: "xGVS86ZFfcp3puZeUcctDCtfrkfEg7DRbXjM7pvkMw"     # <--- cambia a algo más fuerte
+      PORT: 4000
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build: ./frontend
+    container_name: expedientes-frontend
+    depends_on:
+      - api
+    ports:
+      - "3000:80"    # http://localhost:3000 a Nginx
+
+volumes:
+  sql_data:

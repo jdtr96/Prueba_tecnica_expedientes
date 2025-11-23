@@ -1,0 +1,17 @@
+# Backend
+api/node_modules
+api/.env
+
+# Frontend
+frontend/node_modules
+frontend/dist
+frontend/build
+
+# Docker volumes
+sql_data
+docker/db/*.sh~
+docker/db/*.tmp
+
+# System files
+.DS_Store
+*.log
